@@ -238,10 +238,28 @@ public class ImageParser(Stream stream)
         return cropped;
     }
 
+    private Image<Rgba32> SkipFooter(double threshold = 0.6)
+    {
+        int footerMaxSize = 150;
+        int footerHeight = 1;
+
+        for (; footerHeight < footerMaxSize; footerHeight++)
+        {
+            if (!ImageToParse.IsMostlyColors([ColorType.Gray, ColorType.Black], ImageToParse.Height - footerHeight, threshold: 0.99))
+                break;
+        }
+
+        var cropped = ImageToParse.Clone((IImageProcessingContext ctx) =>
+            ctx.Crop(new Rectangle(0, 0, ImageToParse.Width, ImageToParse.Height - footerHeight)));
+        return cropped;
+    }
+
     public (string expected, string unexpected, string pattern) Parse()
     {
         ImageToParse = SkipHeader();
         ImageToParse = SkipHeader();
+        ImageToParse = SkipFooter();
+
         var keyboard = FindKeyboard();
         var table = FindTable(keyboard.size);
 

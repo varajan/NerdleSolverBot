@@ -32,6 +32,7 @@ internal class ImageParserTests
         yield return new TestCaseData("020.jpg", "12450/=", "36789+*", "[^16][^28][^+/][^39][^5*][^=0]=[^70]");
         yield return new TestCaseData("021.jpg", "1789*=", "234560+/", "[^16][^28][^+/][^39][^5*]=[^4=][^70]");
         yield return new TestCaseData("022.jpg", "23468-*=", "15790+/", "[^*][^6][^2]4[^3][^8][^-][^=]");
+        yield return new TestCaseData("023.jpg", "2569+*=", "134780/", "[^16][^28][^+/][^39][^5*]=[^4=][^70]");
     }
 
     [TestCaseSource(nameof(ImageParseTestCases))]
